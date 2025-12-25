@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SciNote - Pop Science Video Notes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563EB',
+                        secondary: '#7C3AED',
+                        accent: '#059669',
+                        surface: '#FFFFFF',
+                        background: '#F8FAFC'
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-background font-sans text-gray-800 overflow-x-hidden">
+    
+    <!-- App Container -->
+    <div class="max-w-md mx-auto bg-white shadow-xl min-h-screen relative">
+        
+        <!-- Login Screen -->
+        <div id="loginScreen" class="screen active min-h-screen flex flex-col">
+            <!-- Header -->
+            <div class="bg-gradient-to-br from-primary to-secondary p-8 text-white">
+                <div class="text-center mb-8 mt-12">
+                    <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-brain text-2xl"></i>
+                    </div>
+                    <h1 class="text-3xl font-bold mb-2">SciNote</h1>
+                    <p class="text-blue-100">Transform Pop Science videos into smart notes</p>
+                </div>
+            </div>
+            
+            <!-- Login Form -->
+            <div class="flex-1 p-6">
+                <div class="mb-8">
+                    <h2 class="text-2xl font-semibold mb-2">Welcome Back</h2>
+                    <p class="text-gray-600">Sign in to continue your learning journey</p>
+                </div>
+                
+                <form class="space-y-4" data-mock="true">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                        <input type="email" placeholder="your@email.com" 
+                               class="w-full p-4 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                        <input type="password" placeholder="••••••••" 
+                               class="w-full p-4 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all">
+                    </div>
+                    
+                    <div class="flex items-center justify-between text-sm">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="rounded border-gray-300 text-primary focus:ring-primary">
+                            <span class="ml-2 text-gray-600">Remember me</span>
+                        </label>
+                        <a href="#" class="text-primary hover:text-blue-700">Forgot password?</a>
+                    </div>
+                    
+                    <button type="button" onclick="showScreen('mainScreen')" 
+                            class="w-full bg-primary text-white p-4 rounded-xl font-semibold hover:bg-blue-700 transition-colors focus:ring-2 focus:ring-primary focus:ring-offset-2">
+                        Sign In
+                    </button>
+                </form>
+                
+                <div class="mt-6 text-center">
+                    <p class="text-gray-600">Don't have an account? 
+                        <button onclick="showScreen('signupScreen')" class="text-primary hover:text-blue-700 font-medium">Sign up</button>
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Signup Screen -->
+        <div id="signupScreen" class="screen min-h-screen flex flex-col hidden">
+            <!-- Header -->
+            <div class="bg-gradient-to-br from-secondary to-primary p-6 text-white">
+                <button onclick="showScreen('loginScreen')" class="mb-4">
+                    <i class="fas fa-arrow-left text-xl"></i>
+                </button>
+                <div class="text-center mb-6">
+                    <h1 class="text-2xl font-bold mb-2">Create Account</h1>
+                    <p class="text-purple-100">Join thousands of learners</p>
+                </div>
+            </div>
+            
+            <!-- Signup Form -->
+            <div class="flex-1 p-6">
+                <form class="space-y-4" data-mock="true">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                        <input type="text" placeholder="John Doe" 
+                               class="w-full p-4 border border-gray-200 rounded-xl focus:ring-2 focus:ring-secondary focus:border-transparent outline-none transition-all">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                        <input type="email" placeholder="your@email.com" 
+                               class="w-full p-4 border border-gray-200 rounded-xl focus:ring-2 focus:ring-secondary focus:border-transparent outline-none transition-all">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                        <input type="password" placeholder="••••••••" 
+                               class="w-full p-4 border border-gray-200 rounded-xl focus:ring-2 focus:ring-secondary focus:border-transparent outline-none transition-all">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Confirm Password</label>
+                        <input type="password" placeholder="••••••••" 
+                               class="w-full p-4 border border-gray-200 rounded-xl focus:ring-2 focus:ring-secondary focus:border-transparent outline-none transition-all">
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <input type="checkbox" class="rounded border-gray-300 text-secondary focus:ring-secondary mt-1">
+                        <span class="ml-3 text-sm text-gray-600">I agree to the <a href="#" class="text-secondary hover:text-purple-700">Terms of Service</a> and <a href="#" class="text-secondary hover:text-purple-700">Privacy Policy</a></span>
+                    </div>
+                    
+                    <button type="button" onclick="showScreen('mainScreen')" 
+                            class="w-full bg-secondary text-white p-4 rounded-xl font-semibold hover:bg-purple-700 transition-colors focus:ring-2 focus:ring-secondary focus:ring-offset-2">
+                        Create Account
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Main App Screen -->
+        <div id="mainScreen" class="screen min-h-screen hidden">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-primary to-secondary p-6 text-white">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h1 class="text-xl font-semibold" data-bind="user.name">Welcome back, Alex!</h1>
+                        <p class="text-blue-100 text-sm">Ready to learn something new?</p>
+                    </div>
+                    <button onclick="showScreen('profileScreen')" class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                        <i class="fas fa-user"></i>
+                    </button>
+                </div>
+                
+                <!-- Quick Stats -->
+                <div class="grid grid-cols-3 gap-4 mb-4">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold" data-bind="stats.videosProcessed">24</div>
+                        <div class="text-xs text-blue-100">Videos</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold" data-bind="stats.notesGenerated">156</div>
+                        <div class="text-xs text-blue-100">Notes</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold" data-bind="stats.hoursWatched">42</div>
+                        <div class="text-xs text-blue-100">Hours</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Content -->
+            <div class="p-6 pb-24">
+                <!-- Add Video Section -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 mb-6">
+                    <h2 class="text-lg font-semibold mb-4">Add New Video</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">YouTube URL</label>
+                            <input type="url" placeholder="https://youtube.com/watch?v=..." 
+                                   id="videoUrl"
+                                   class="w-full p-4 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all">
+                        </div>
+                        <button onclick="processVideo()" 
+                                class="w-full bg-primary text-white p-4 rounded-xl font-semibold hover:bg-blue-700 transition-colors flex items-center justify-center">
+                            <i class="fas fa-magic mr-2"></i>
+                            Generate Notes
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Recent Notes -->
+                <div class="mb-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-lg font-semibold">Recent Notes</h2>
+                        <button onclick="showScreen('notesScreen')" class="text-primary text-sm font-medium">View All</button>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <!-- @MAP: recentNotes.map(note => ( -->
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100" data-mock="true">
+                            <!-- Modern quantum physics explanation with animated visualization -->
+                            <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" alt="Quantum physics visualization" class="w-full h-32 object-cover rounded-lg mb-3" />
+                            <h3 class="font-semibold text-sm mb-1">Quantum Physics Explained</h3>
+                            <p class="text-xs text-gray-600 mb-2">Key concepts: Wave-particle duality, quantum entanglement...</p>
+                            <div class="flex items-center justify-between text-xs text-gray-500">
+                                <span>12 min read</span>
+                                <span>2 hours ago</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100" data-mock="true">
+                            <!-- Human brain neural networks and synaptic connections in scientific detail -->
+                            <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" alt="Brain neural networks" class="w-full h-32 object-cover rounded-lg mb-3" />
+                            <h3 class="font-semibold text-sm mb-1">How Your Brain Actually Works</h3>
+                            <p class="text-xs text-gray-600 mb-2">Neurons, synapses, and neural plasticity explained...</p>
+                            <div class="flex items-center justify-between text-xs text-gray-500">
+                                <span>8 min read</span>
+                                <span>1 day ago</span>
+                            </div>
+                        </div>
+                        <!-- @END_MAP )) -->
+                    </div>
+                </div>
+                
+                <!-- Quick Actions -->
+                <div class="grid grid-cols-2 gap-4">
+                    <button onclick="showScreen('savedScreen')" class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 text-center hover:shadow-md transition-shadow">
+                        <i class="fas fa-bookmark text-primary text-xl mb-2"></i>
+                        <div class="text-sm font-medium">Saved Videos</div>
+                        <div class="text-xs text-gray-500">12 videos</div>
+                    </button>
+                    
+                    <button onclick="showScreen('notesScreen')" class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 text-center hover:shadow-md transition-shadow">
+                        <i class="fas fa-sticky-note text-secondary text-xl mb-2"></i>
+                        <div class="text-sm font-medium">All Notes</div>
+                        <div class="text-xs text-gray-500">156 notes</div>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Bottom Navigation -->
+            <div class="fixed bottom-0 left-1/2 transform -translate-x-1/2 w-full max-w-md bg-white border-t border-gray-200">
+                <div class="grid grid-cols-4 py-2">
+                    <button onclick="showScreen('mainScreen')" class="nav-btn active p-3 text-center">
+                        <i class="fas fa-home text-xl mb-1"></i>
+                        <div class="text-xs">Home</div>
+                    </button>
+                    <button onclick="showScreen('savedScreen')" class="nav-btn p-3 text-center">
+                        <i class="fas fa-bookmark text-xl mb-1"></i>
+                        <div class="text-xs">Saved</div>
+                    </button>
+                    <button onclick="showScreen('notesScreen')" class="nav-btn p-3 text-center">
+                        <i class="fas fa-sticky-note text-xl mb-1"></i>
+                        <div class="text-xs">Notes</div>
+                    </button>
+                    <button onclick="showScreen('profileScreen')" class="nav-btn p-3 text-center">
+                        <i class="fas fa-user text-xl mb-1"></i>
+                        <div class="text-xs">Profile</div>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Processing Screen -->
+        <div id="processingScreen" class="screen min-h-screen hidden flex flex-col">
+            <div class="bg-gradient-to-br from-primary to-secondary p-6 text-white">
+                <button onclick="showScreen('mainScreen')" class="mb-4">
+                    <i class="fas fa-arrow-left text-xl"></i>
+                </button>
+                <h1 class="text-xl font-semibold">Processing Video</h1>
+            </div>
+            
+            <div class="flex-1 flex flex-col items-center justify-center p-6">
+                <div class="w-32 h-32 border-4 border-primary border-t-transparent rounded-full animate-spin mb-6"></div>
+                <h2 class="text-xl font-semibold mb-4">Analyzing Video Content</h2>
+                <p class="text-gray-600 text-center mb-6">Our AI is extracting key insights and generating comprehensive notes from your Pop Science video</p>
+                
+                <div class="w-full max-w-sm">
+                    <div class="bg-gray-200 rounded-full h-2 mb-4">
+                        <div class="bg-primary h-2 rounded-full animate-pulse" style="width: 65%"></div>
+                    </div>
+                    <div class="text-center text-sm text-gray-600">Processing... 65%</div>
+                </div>
+                
+                <div class="mt-8 space-y-2 text-center">
+                    <div class="text-sm text-gray-500">✓ Video downloaded and analyzed</div>
+                    <div class="text-sm text-gray-500">✓ Transcript extracted</div>
+                    <div class="text-sm text-primary">⟳ Generating key insights...</div>
+                    <div class="text-sm text-gray-400">○ Creating structured notes</div>
+                    <div class="text-sm text-gray-400">○ Finalizing output</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Notes Detail Screen -->
+        <div id="notesDetailScreen" class="screen min-h-screen hidden">
+            <div class="bg-gradient-to-br from-primary to-secondary p-6 text-white">
+                <button onclick="showScreen('mainScreen')" class="mb-4">
+                    <i class="fas fa-arrow-left text-xl"></i>
+                </button>
+                <h1 class="text-lg font-semibold">Quantum Physics Explained</h1>
+                <p class="text-blue-100 text-sm">15 min • Veritasium</p>
+            </div>
+            
+            <div class="p-6 pb-24">
+                <!-- Video Info -->
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 mb-6">
+                    <!-- Quantum physics laboratory with particle accelerator equipment -->
+                    <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" alt="Quantum physics lab" class="w-full h-40 object-cover rounded-lg mb-4" />
+                    <div class="flex items-center justify-between mb-3">
+                        <button class="bg-primary text-white px-4 py-2 rounded-full text-sm flex items-center">
+                            <i class="fas fa-play mr-2"></i>
+                            Watch Video
+                        </button>
+                        <button class="text-gray-500 hover:text-red-500">
+                            <i class="fas fa-heart text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Generated Notes -->
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <h2 class="text-lg font-semibold mb-4 flex items-center">
+                            <i class="fas fa-lightbulb text-yellow-500 mr-2"></i>
+                            Key Concepts
+                        </h2>
+                        <div class="space-y-3" data-mock="true">
+                            <div class="p-3 bg-blue-50 rounded-lg">
+                                <h3 class="font-medium text-blue-900">Wave-Particle Duality</h3>
+                                <p class="text-sm text-blue-700">Light and matter exhibit both wave and particle properties depending on the experimental setup</p>
+                            </div>
+                            <div class="p-3 bg-purple-50 rounded-lg">
+                                <h3 class="font-medium text-purple-900">Quantum Entanglement</h3>
+                                <p class="text-sm text-purple-700">Particles can become correlated in ways that measuring one instantly affects the other</p>
+                            </div>
+                            <div class="p-3 bg-green-50 rounded-lg">
+                                <h3 class="font-medium text-green-900">Superposition</h3>
+                                <p class="text-sm text-green-700">Quantum systems can exist in multiple states simultaneously until measured</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <h2 class="text-lg font-semibold mb-4 flex items-center">
+                            <i class="fas fa-list-ul text-primary mr-2"></i>
+                            Main Points
+                        </h2>
+                        <div class="space-y-3 text-sm" data-mock="true">
+                            <div class="flex items-start">
+                                <div class="w-6 h-6 bg-primary text-white rounded-full flex items-center justify-center mr-3 text-xs flex-shrink-0 mt-0.5">1</div>
+                                <p>Classical physics breaks down at the atomic scale - particles don't behave like tiny balls</p>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-6 h-6 bg-primary text-white rounded-full flex items-center justify-center mr-3 text-xs flex-shrink-0 mt-0.5">2</div>
+                                <p>The double-slit experiment demonstrates wave-particle duality in a clear, observable way</p>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-6 h-6 bg-primary text-white rounded-full flex items-center justify-center mr-3 text-xs flex-shrink-0 mt-0.5">3</div>
+                                <p>Quantum mechanics is probabilistic, not deterministic - we can only predict probabilities</p>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-6 h-6 bg-primary text-white rounded-full flex items-center justify-center mr-3 text-xs flex-shrink-0 mt-0.5">4</div>
+                                <p>Modern technology like lasers, MRI machines, and computers rely on quantum principles</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <h2 class="text-lg font-semibold mb-4 flex items-center">
+                            <i class="fas fa-quote-left text-secondary mr-2"></i>
+                            Key Quotes
+                        </h2>
+                        <div class="space-y-4" data-mock="true">
+                            <blockquote class="border-l-4 border-primary pl-4 italic text-gray-700">
+                                "If you think you understand quantum mechanics, you don't understand quantum mechanics" - Richard Feynman
+                            </blockquote>
+                            <blockquote class="border-l-4 border-secondary pl-4 italic text-gray-700">
+                                "The quantum world is not just strange - it's the foundation of everything we see around us"
+                            </blockquote>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <h2 class="text-lg font-semibold mb-4 flex items-center">
+                            <i class="fas fa-brain text-accent mr-2"></i>
+                            Study Tips
+                        </h2>
+                        <div class="space-y-2 text-sm" data-mock="true">
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-accent mr-2"></i>
+                                <span>Focus on understanding concepts rather than memorizing equations</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-accent mr-2"></i>
+                                <span>Practice visualizing quantum phenomena through analogies</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-accent mr-2"></i>
+                                <span>Connect quantum concepts to everyday technology examples</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Saved Videos Screen -->
+        <div id="savedScreen" class="screen min-h-screen hidden">
+            <div class="bg-gradient-to-br from-primary to-secondary p-6 text-white">
+                <h1 class="text-xl font-semibold mb-2">Saved Videos</h1>
+                <p class="text-blue-100 text-sm">Your favorite Pop Science content</p>
+            </div>
+            
+            <div class="p-6 pb-24">
+                <div class="space-y-4">
+                    <!-- @MAP: savedVideos.map(video => ( -->
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex" data-mock="true">
+                        <!-- Microscopic view of DNA double helix structure in vibrant colors -->
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=120&h=80" alt="DNA double helix" class="w-20 h-16 object-cover rounded-lg mr-4" />
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-sm mb-1">DNA Replication Explained</h3>
+                            <p class="text-xs text-gray-600 mb-2">Understanding how genetic information is copied</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs text-gray-500">Crash Course Biology</span>
+                                <button onclick="showScreen('notesDetailScreen')" class="text-primary text-xs font-medium">View Notes</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex" data-mock="true">
+                        <!-- Saturn with its distinctive ring system against dark space -->
+                        <img src="https://images.unsplash.com/photo-1614732414444-096e5f1122d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=120&h=80" alt="Saturn and its rings" class="w-20 h-16 object-cover rounded-lg mr-4" />
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-sm mb-1">Planets Beyond Our Solar System</h3>
+                            <p class="text-xs text-gray-600 mb-2">Exoplanets and the search for alien life</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs text-gray-500">NASA Science</span>
+                                <button class="text-primary text-xs font-medium">View Notes</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex" data-mock="true">
+                        <!-- Close-up of human neurons with dendrites and synapses glowing -->
+                        <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=120&h=80" alt="Neural network" class="w-20 h-16 object-cover rounded-lg mr-4" />
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-sm mb-1">How Memory Actually Works</h3>
+                            <p class="text-xs text-gray-600 mb-2">The neuroscience behind learning and memory</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs text-gray-500">TED-Ed</span>
+                                <button class="text-primary text-xs font-medium">View Notes</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex" data-mock="true">
+                        <!-- Mathematical equations and formulas on a blackboard with chalk -->
+                        <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=120&h=80" alt="Mathematical equations" class="w-20 h-16 object-cover rounded-lg mr-4" />
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-sm mb-1">The Mathematics of Reality</h3>
+                            <p class="text-xs text-gray-600 mb-2">How math describes the fundamental laws of physics</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs text-gray-500">3Blue1Brown</span>
+                                <button class="text-primary text-xs font-medium">View Notes</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- All Notes Screen -->
+        <div id="notesScreen" class="screen min-h-screen hidden">
+            <div class="bg-gradient-to-br from-secondary to-primary p-6 text-white">
+                <h1 class="text-xl font-semibold mb-2">All Notes</h1>
+                <p class="text-purple-100 text-sm">156 notes from your learning journey</p>
+            </div>
+            
+            <div class="p-6 pb-24">
+                <!-- Search and Filter -->
+                <div class="mb-6">
+                    <div class="relative mb-4">
+                        <input type="text" placeholder="Search notes..." 
+                               class="w-full p-4 pl-12 border border-gray-200 rounded-xl focus:ring-2 focus:ring-secondary focus:border-transparent outline-none transition-all">
+                        <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    </div>
+                    
+                    <div class="flex space-x-2">
+                        <button class="px-4 py-2 bg-secondary text-white rounded-full text-sm">All</button>
+                        <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-full text-sm">Physics</button>
+                        <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-full text-sm">Biology</button>
+                        <button class="px-4 py-2 bg-gray-100 text-gray-700 rounded-full text-sm">Chemistry</button>
+                    </div>
+                </div>
+                
+                <!-- Notes Grid -->
+                <div class="space-y-4">
+                    <!-- @MAP: allNotes.map(note => ( -->
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100" data-mock="true">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="flex-1">
+                                <h3 class="font-semibold mb-1">Quantum Physics Explained</h3>
+                                <p class="text-sm text-gray-600 mb-2">Wave-particle duality, quantum entanglement, and superposition principles...</p>
+                            </div>
+                            <button class="text-gray-400 hover:text-primary ml-2">
+                                <i class="fas fa-bookmark"></i>
+                            </button>
+                        </div>
+                        <div class="flex items-center justify-between text-xs text-gray-500">
+                            <div class="flex items-center space-x-4">
+                                <span>12 min read</span>
+                                <span class="px-2 py-1 bg-blue-100 text-blue-800 rounded">Physics</span>
+                            </div>
+                            <span>2 hours ago</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100" data-mock="true">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="flex-1">
+                                <h3 class="font-semibold mb-1">How Your Brain Works</h3>
+                                <p class="text-sm text-gray-600 mb-2">Neural networks, synapses, and the fascinating world of neuroscience...</p>
+                            </div>
+                            <button class="text-primary ml-2">
+                                <i class="fas fa-bookmark"></i>
+                            </button>
+                        </div>
+                        <div class="flex items-center justify-between text-xs text-gray-500">
+                            <div class="flex items-center space-x-4">
+                                <span>8 min read</span>
+                                <span class="px-2 py-1 bg-green-100 text-green-800 rounded">Biology</span>
+                            </div>
+                            <span>1 day ago</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100" data-mock="true">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="flex-1">
+                                <h3 class="font-semibold mb-1">DNA Replication Process</h3>
+                                <p class="text-sm text-gray-600 mb-2">Step-by-step breakdown of how genetic information is copied...</p>
+                            </div>
+                            <button class="text-gray-400 hover:text-primary ml-2">
+                                <i class="fas fa-bookmark"></i>
+                            </button>
+                        </div>
+                        <div class="flex items-center justify-between text-xs text-gray-500">
+                            <div class="flex items-center space-x-4">
+                                <span>15 min read</span>
+                                <span class="px-2 py-1 bg-green-100 text-green-800 rounded">Biology</span>
+                            </div>
+                            <span>3 days ago</span>
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Profile Screen -->
+        <div id="profileScreen" class="screen min-h-screen hidden">
+            <div class="bg-gradient-to-br from-primary to-secondary p-6 text-white">
+                <button onclick="showScreen('mainScreen')" class="mb-4">
+                    <i class="fas fa-arrow-left text-xl"></i>
+                </button>
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-user text-2xl"></i>
+                    </div>
+                    <h1 class="text-xl font-semibold mb-1" data-bind="user.name">Alex Johnson</h1>
+                    <p class="text-blue-100 text-sm" data-bind="user.email">alex.johnson@email.com</p>
+                </div>
+            </div>
+            
+            <div class="p-6 pb-24">
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 text-center">
+                        <div class="text-2xl font-bold text-primary" data-bind="stats.totalNotes">156</div>
+                        <div class="text-sm text-gray-600">Total Notes</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 text-center">
+                        <div class="text-2xl font-bold text-secondary" data-bind="stats.savedVideos">24</div>
+                        <div class="text-sm text-gray-600">Saved Videos</div>
+                    </div>
+                </div>
+                
+                <!-- Menu Items -->
+                <div class="space-y-2">
+                    <button class="w-full bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between hover:shadow-md transition-shadow">
+                        <div class="flex items-center">
+                            <i class="fas fa-cog text-gray-500 w-6 mr-3"></i>
+                            <span>Settings</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400"></i>
+                    </button>
+                    
+                    <button class="w-full bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between hover:shadow-md transition-shadow">
+                        <div class="flex items-center">
+                            <i class="fas fa-download text-gray-500 w-6 mr-3"></i>
+                            <span>Export Notes</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400"></i>
+                    </button>
+                    
+                    <button class="w-full bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between hover:shadow-md transition-shadow">
+                        <div class="flex items-center">
+                            <i class="fas fa-question-circle text-gray-500 w-6 mr-3"></i>
+                            <span>Help & Support</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400"></i>
+                    </button>
+                    
+                    <button class="w-full bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between hover:shadow-md transition-shadow">
+                        <div class="flex items-center">
+                            <i class="fas fa-star text-gray-500 w-6 mr-3"></i>
+                            <span>Rate App</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400"></i>
+                    </button>
+                    
+                    <button onclick="showScreen('loginScreen')" class="w-full bg-red-50 text-red-600 p-4 rounded-xl shadow-sm border border-red-100 flex items-center justify-between hover:shadow-md transition-shadow">
+                        <div class="flex items-center">
+                            <i class="fas fa-sign-out-alt w-6 mr-3"></i>
+                            <span>Sign Out</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-red-400"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <style>
+        .screen {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        
+        .screen.hidden {
+            display: none;
+        }
+        
+        .nav-btn {
+            color: #6B7280;
+            transition: color 0.2s ease;
+        }
+        
+        .nav-btn.active {
+            color: #2563EB;
+        }
+        
+        .nav-btn:hover {
+            color: #2563EB;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .screen.active {
+            animation: fadeIn 0.3s ease;
+        }
+    </style>
+    
+    <script>
+        // Screen navigation system
+        function showScreen(screenId) {
+            // Hide all screens
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.add('hidden');
+                screen.classList.remove('active');
+            });
+            
+            // Show target screen
+            const targetScreen = document.getElementById(screenId);
+            if (targetScreen) {
+                targetScreen.classList.remove('hidden');
+                targetScreen.classList.add('active');
+            }
+            
+            // Update navigation
+            updateNavigation(screenId);
+        }
+        
+        function updateNavigation(activeScreen) {
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Add active class to current nav button
+            const navMapping = {
+                'mainScreen': 0,
+                'savedScreen': 1,
+                'notesScreen': 2,
+                'profileScreen': 3
+            };
+            
+            if (navMapping.hasOwnProperty(activeScreen)) {
+                const navButtons = document.querySelectorAll('.nav-btn');
+                if (navButtons[navMapping[activeScreen]]) {
+                    navButtons[navMapping[activeScreen]].classList.add('active');
+                }
+            }
+        }
+        
+        // Mock video processing
+        function processVideo() {
+            const urlInput = document.getElementById('videoUrl');
+            const url = urlInput.value.trim();
+            
+            // Basic URL validation
+            if (!url || !url.includes('youtube.com') && !url.includes('youtu.be')) {
+                alert('Please enter a valid YouTube URL');
+                return;
+            }
+            
+            // Show processing screen
+            showScreen('processingScreen');
+            
+            // Simulate processing with realistic timing
+            setTimeout(() => {
+                showScreen('notesDetailScreen');
+                urlInput.value = ''; // Clear the input
+            }, 3000);
+        }
+        
+        // Initialize app
+        (function() {
+            // Show login screen by default
+            showScreen('loginScreen');
+            
+            // Add some basic form validation visual feedback
+            const inputs = document.querySelectorAll('input[type="email"], input[type="password"], input[type="text"], input[type="url"]');
+            inputs.forEach(input => {
+                input.addEventListener('blur', function() {
+                    if (this.value.trim() === '') {
+                        this.style.borderColor = '#EF4444';
+                    } else {
+                        this.style.borderColor = '#D1D5DB';
+                    }
+                });
+                
+                input.addEventListener('focus', function() {
+                    this.style.borderColor = '#2563EB';
+                });
+            });
+            
+            // Add touch feedback for buttons
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(button => {
+                button.addEventListener('touchstart', function() {
+                    this.style.transform = 'scale(0.95)';
+                });
+                
+                button.addEventListener('touchend', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+        })();
+        
+        // TODO: Implement real authentication system
+        // TODO: Integrate with YouTube API for video data extraction
+        // TODO: Implement AI/ML backend for note generation
+        // TODO: Add real data persistence and user management
+        // TODO: Implement proper form validation and error handling
+        // TODO: Add offline support and data synchronization
+    </script>
+</body>
+</html>
